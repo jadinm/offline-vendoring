@@ -123,8 +123,8 @@ fn package_inner<T: CommandRunner>(
     {
         let temp_dir = tempfile::tempdir().unwrap();
         let settings_file_path = temp_dir.path().join("settings.yaml");
-        let settings_file = File::create_new(&settings_file_path).unwrap();
-        serde_yaml::to_writer(settings_file, settings).unwrap();
+        let mut settings_file = File::create_new(&settings_file_path).unwrap();
+        serde_saphyr::to_io_writer(&mut settings_file, settings).unwrap();
         tar.append_path_with_name(settings_file_path, "settings.yaml")
             .map_err(PackagingError::ArchiveInsert)?;
     }

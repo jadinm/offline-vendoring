@@ -21,7 +21,7 @@ static MTX: Mutex<()> = Mutex::new(());
 #[rstest]
 #[test_log::test]
 fn package_empty(mut archive: ArchiveBuilder) {
-    let git: GitMirrors = serde_yaml::from_str(
+    let git: GitMirrors = serde_saphyr::from_str(
         "
 mirrors: []
 ",
@@ -37,7 +37,7 @@ mirrors: []
 #[rstest]
 #[test_log::test]
 fn package(mut archive: ArchiveBuilder) {
-    let git: GitMirrors = serde_yaml::from_str(
+    let git: GitMirrors = serde_saphyr::from_str(
         "
 mirrors:
     - src: https://github.com/doublify/pre-commit-rust
@@ -63,7 +63,7 @@ mirrors:
 fn install() {
     let _m = MTX.lock();
 
-    let git: GitMirrors = serde_yaml::from_str(
+    let git: GitMirrors = serde_saphyr::from_str(
         "
 mirrors:
     - src: https://github.com/doublify/pre-commit-rust

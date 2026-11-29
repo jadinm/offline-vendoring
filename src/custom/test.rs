@@ -20,7 +20,7 @@ static MTX: Mutex<()> = Mutex::new(());
 #[rstest]
 #[test_log::test]
 fn package_empty(mut archive: ArchiveBuilder) {
-    let tasks: CustomTasks = serde_yaml::from_str(
+    let tasks: CustomTasks = serde_saphyr::from_str(
         "
 tasks: []
 ",

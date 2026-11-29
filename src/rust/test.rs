@@ -58,7 +58,7 @@ fn package_crates(mut archive: ArchiveBuilder) {
             }
         });
 
-    let rust: RustSettings = serde_yaml::from_str(
+    let rust: RustSettings = serde_saphyr::from_str(
         "
 manifests:
     - ./Cargo.toml
@@ -99,7 +99,7 @@ fn package_tools(mut archive: ArchiveBuilder) {
         .times(1)
         .returning(|_, _, _| Ok(()));
 
-    let rust: RustSettings = serde_yaml::from_str(
+    let rust: RustSettings = serde_saphyr::from_str(
         "
 manifests: []
 binaries:
@@ -123,7 +123,7 @@ fn package_empty_lists(mut archive: ArchiveBuilder) {
     let ctx = MockCommandRunner::run_cmd_context();
     ctx.expect().never();
 
-    let rust: RustSettings = serde_yaml::from_str(
+    let rust: RustSettings = serde_saphyr::from_str(
         "
 manifests: []
 binaries: []
@@ -307,7 +307,7 @@ fn install(
                         .to_str()
                         .unwrap()
                         // The vendored dependencies are in the form of `libc-0.2.162` and we want to extract the base name, that is, `libc`
-                        .split("-")
+                        .split('-')
                         .next()
                         .unwrap()
                         .to_string()

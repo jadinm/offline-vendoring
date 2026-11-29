@@ -12,7 +12,7 @@ use crate::{
 #[rstest]
 #[test_log::test]
 fn package_empty_lists(mut archive: ArchiveBuilder) {
-    let python: PythonSettings = serde_yaml::from_str(
+    let python: PythonSettings = serde_saphyr::from_str(
         "
 requirement_files: []
 ",
