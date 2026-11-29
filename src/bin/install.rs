@@ -6,7 +6,7 @@ use thiserror::Error;
 use tracing::debug;
 
 #[derive(Parser)]
-#[clap(name = "cargo")]
+#[clap(name = "cargo", version, about, long_about = None)]
 #[clap(bin_name = "cargo")]
 enum Cargo {
     OfflineInstall(Cli),
